@@ -121,7 +121,7 @@ modal.onclick = function(e) {
 function loadQR() {
      modalBody.innerHTML = '<input type="text" id="qrInput" placeholder="Enter link or text...">' +
     '<button onclick="generateQR()">Generate QR Code</button>' +
-    '<div id="qrResult" style="text-align:center;margin-top:15px;"></div>' +
+    '<div id="qrResult" style="text-align:center;margin-top:15px;" aria-live="polite"></div>' +
     '<a href="qr-code-generator.html" style="display:block; text-align:center; margin-top:15px; color:#00d4ff; font-weight:bold; text-decoration:none;">Read Full Guide &rarr;</a>';
 }
 
@@ -132,8 +132,7 @@ function generateQR() {
         result.innerHTML = '<p style="color:#ff4757;">⚠️ Please enter something!</p>';
         return;
     }
-    var url = 'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=' + encodeURIComponent(text);
-    result.innerHTML = '<img src="' + url + '" width="250" height="250" loading="lazy" decoding="async" alt="Generated QR code" style="border-radius:10px;background:white;padding:10px;max-width:100%;"><p style="color:#00d4ff;margin-top:10px;font-size:0.85rem;">✅ Long press on image to download</p>';
+    renderAIFreeKitQr(result, text, 'aifreekit-qr-code.png');
 }
 
 // ==========================================
@@ -181,8 +180,8 @@ function compressImage() {
 // TOOL 3: AGE CALCULATOR
 // ==========================================
 function loadAge() {
-    modalBody.innerHTML = '<label style="font-size:0.85rem;color:#aaa;">Date of Birth:</label>' +
-        '<input type="date" id="dobInput">' +
+    modalBody.innerHTML = '<label for="dobInput" style="font-size:0.85rem;color:#aaa;">Date of birth</label>' +
+        '<input type="date" id="dobInput" aria-label="Date of birth">' +
         '<button onclick="calculateAge()">Calculate Age</button>' +
         '<div id="ageResult" style="margin-top:15px;"></div>';
 }
@@ -194,49 +193,47 @@ function calculateAge() {
         result.innerHTML = '<p style="color:#ff4757;">⚠️ Please select a date!</p>';
         return;
     }
-    var birth = new Date(dob);
-    var today = new Date();
-    var years = today.getFullYear() - birth.getFullYear();
-    var months = today.getMonth() - birth.getMonth();
-    var days = today.getDate() - birth.getDate();
-    if (days < 0) { months--; days += 30; }
-    if (months < 0) { years--; months += 12; }
-    var totalDays = Math.floor((today - birth) / 86400000);
-    result.innerHTML = '<div style="background:#0f0f1a;padding:15px;border-radius:10px;text-align:center;">' +
-        '<p style="font-size:1.5rem;color:#00d4ff;font-weight:bold;">' + years + ' years, ' + months + ' months, ' + days + ' days</p>' +
-        '<p style="color:#aaa;font-size:0.85rem;margin-top:10px;">Total Days: <b style="color:#fff;">' + totalDays.toLocaleString() + '</b></p>' +
-        '</div>';
+    try {
+        var age = AIFreeKitCalculators.calculateAge(dob);
+        result.innerHTML = '<div style="background:#0f0f1a;padding:15px;border-radius:10px;text-align:center;">' +
+            '<p style="font-size:1.5rem;color:#00d4ff;font-weight:bold;">' + age.years + ' years, ' + age.months + ' months, ' + age.days + ' days</p>' +
+            '<p style="color:#aaa;font-size:0.85rem;margin-top:10px;">Total Days: <b style="color:#fff;">' + age.totalDays.toLocaleString() + '</b></p>' +
+            '</div>';
+    } catch (error) {
+        result.innerHTML = '<p style="color:#ff4757;">⚠️ ' + error.message + '</p>';
+    }
 }
 
 // ==========================================
 // TOOL 4: EMI CALCULATOR
 // ==========================================
 function loadEMI() {
-    modalBody.innerHTML = '<input type="number" id="loanAmount" placeholder="Loan Amount">' +
-        '<input type="number" id="interestRate" placeholder="Interest Rate (% per year)">' +
-        '<input type="number" id="loanTenure" placeholder="Tenure (months)">' +
+    modalBody.innerHTML = '<input type="number" id="loanAmount" min="0.01" step="any" placeholder="Loan Amount">' +
+        '<input type="number" id="interestRate" min="0" step="any" placeholder="Interest Rate (% per year)">' +
+        '<input type="number" id="loanTenure" min="1" step="1" placeholder="Tenure (months)">' +
+        '<select id="loanCurrency" aria-label="Currency"><option value="PKR">PKR</option><option value="USD">USD</option><option value="INR">INR</option><option value="GBP">GBP</option><option value="EUR">EUR</option></select>' +
         '<button onclick="calculateEMI()">Calculate EMI</button>' +
         '<div id="emiResult" style="margin-top:15px;"></div>';
 }
 
 function calculateEMI() {
-    var P = parseFloat(document.getElementById('loanAmount').value);
-    var R = parseFloat(document.getElementById('interestRate').value) / 12 / 100;
-    var N = parseFloat(document.getElementById('loanTenure').value);
     var result = document.getElementById('emiResult');
-    if (!P || !R || !N) {
-        result.innerHTML = '<p style="color:#ff4757;">⚠️ Please fill all fields!</p>';
-        return;
+    try {
+        var values = AIFreeKitCalculators.calculateEmi(
+            document.getElementById('loanAmount').value,
+            document.getElementById('interestRate').value,
+            document.getElementById('loanTenure').value
+        );
+        var currency = document.getElementById('loanCurrency').value;
+        result.innerHTML = '<div style="background:#0f0f1a;padding:15px;border-radius:10px;text-align:center;">' +
+            '<p style="color:#aaa;font-size:0.85rem;">Monthly EMI</p>' +
+            '<p style="font-size:1.8rem;color:#00ff88;font-weight:bold;">' + AIFreeKitCalculators.formatCurrency(values.emi, currency) + '</p>' +
+            '<p style="color:#aaa;font-size:0.85rem;margin-top:10px;">Interest: <b style="color:#ff6b9d;">' + AIFreeKitCalculators.formatCurrency(values.totalInterest, currency) + '</b></p>' +
+            '<p style="color:#aaa;font-size:0.85rem;">Total: <b style="color:#fff;">' + AIFreeKitCalculators.formatCurrency(values.totalPayment, currency) + '</b></p>' +
+            '</div>';
+    } catch (error) {
+        result.innerHTML = '<p style="color:#ff4757;">⚠️ ' + error.message + '</p>';
     }
-    var emi = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
-    var total = emi * N;
-    var interest = total - P;
-    result.innerHTML = '<div style="background:#0f0f1a;padding:15px;border-radius:10px;text-align:center;">' +
-        '<p style="color:#aaa;font-size:0.85rem;">Monthly EMI</p>' +
-        '<p style="font-size:1.8rem;color:#00ff88;font-weight:bold;">$' + emi.toFixed(0) + '</p>' +
-        '<p style="color:#aaa;font-size:0.85rem;margin-top:10px;">Interest: <b style="color:#ff6b9d;">$' + interest.toFixed(0) + '</b></p>' +
-        '<p style="color:#aaa;font-size:0.85rem;">Total: <b style="color:#fff;">$' + total.toFixed(0) + '</b></p>' +
-        '</div>';
 }
 
 // ==========================================
@@ -244,21 +241,43 @@ function calculateEMI() {
 // ==========================================
 function loadPassword() {
     modalBody.innerHTML = '<label style="font-size:0.85rem;color:#aaa;">Length: <span id="lv">16</span></label>' +
-        '<input type="range" id="passLen" min="4" max="50" value="16" oninput="document.getElementById(\'lv\').textContent=this.value">' +
+        '<input type="range" id="passLen" min="8" max="50" value="16" oninput="document.getElementById(\'lv\').textContent=this.value">' +
         '<button onclick="generatePassword()">Generate Password</button>' +
         '<div id="passResult" style="margin-top:15px;"></div>';
 }
 
+
 function generatePassword() {
-    var len = document.getElementById('passLen').value;
-    var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()';
-    var pass = '';
-    for (var i = 0; i < len; i++) {
-        pass += chars.charAt(Math.floor(Math.random() * chars.length));
+    var length = Number(document.getElementById('passLen').value);
+    var result = document.getElementById('passResult');
+    try {
+        var password = AIFreeKitPasswords.generate(length);
+        result.innerHTML = '<div style="background:#0f0f1a;padding:15px;border-radius:10px;text-align:center;word-break:break-all;">' +
+            '<p id="generatedPassword" style="font-family:monospace;color:#00ff88;font-weight:bold;"></p></div>' +
+            '<button onclick="copyGeneratedPassword()">📋 Copy</button>';
+        document.getElementById('generatedPassword').textContent = password;
+    } catch (error) {
+        result.textContent = error.message;
     }
-    document.getElementById('passResult').innerHTML = '<div style="background:#0f0f1a;padding:15px;border-radius:10px;text-align:center;word-break:break-all;">' +
-        '<p style="font-family:monospace;color:#00ff88;font-weight:bold;">' + pass + '</p></div>' +
-        '<button onclick="navigator.clipboard.writeText(\'' + pass + '\');this.textContent=\'✅ Copied!\'">📋 Copy</button>';
+}
+
+function copyGeneratedPassword() {
+    var password = document.getElementById('generatedPassword').textContent;
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        var unavailable = document.createElement('p');
+        unavailable.textContent = 'Clipboard access is unavailable. Select and copy the password manually.';
+        document.getElementById('passResult').appendChild(unavailable);
+        return;
+    }
+    navigator.clipboard.writeText(password).then(function () {
+        var button = document.querySelector('#passResult button');
+        if (button) button.textContent = '✅ Copied!';
+    }).catch(function () {
+        var result = document.getElementById('passResult');
+        var note = document.createElement('p');
+        note.textContent = 'Clipboard access was blocked. Select and copy the password manually.';
+        result.appendChild(note);
+    });
 }
 
 // ==========================================
