@@ -56,7 +56,8 @@ if (list[i].id === 'qr') {
     toolsGrid.innerHTML = html;
 }
 
-document.getElementById('searchInput').addEventListener('input', function(e) {
+var homeSearchInput = document.getElementById('searchInput');
+if (homeSearchInput) homeSearchInput.addEventListener('input', function(e) {
     var query = e.target.value.toLowerCase();
     var filtered = [];
     for (var i = 0; i < tools.length; i++) {
@@ -142,7 +143,7 @@ function generateQR() {
         return;
     }
     var url = 'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=' + encodeURIComponent(text);
-    result.innerHTML = '<img src="' + url + '" style="border-radius:10px;background:white;padding:10px;max-width:100%;"><p style="color:#00d4ff;margin-top:10px;font-size:0.85rem;">✅ Long press on image to download</p>';
+    result.innerHTML = '<img src="' + url + '" width="250" height="250" loading="lazy" decoding="async" alt="Generated QR code" style="border-radius:10px;background:white;padding:10px;max-width:100%;"><p style="color:#00d4ff;margin-top:10px;font-size:0.85rem;">✅ Long press on image to download</p>';
 }
 
 // ==========================================

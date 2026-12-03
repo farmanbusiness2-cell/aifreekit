@@ -4,10 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO Title -->
-    <title>Free QR Code Generator Online - Create QR Codes Instantly | AIFreeKit</title>
+    <title>Free QR Code Generator Online | Create Codes Instantly</title>
     <!-- SEO Meta Description -->
-    <meta name="description" content="Create high-quality QR codes for your website, WiFi, or business for free. No signup required. Fast, secure, and easy to use.">
+    <meta name="description" content="Create a QR code from a website address or text in seconds. Generate it free in your browser, then download and share the image without signing up today.">
     <link rel="icon" type="image/png" href="logo.png">
+    <link rel="canonical" href="https://aifreekit.vercel.app/qr-code-generator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AIFreeKit">
+    <meta property="og:title" content="Free QR Code Generator Online | Create Codes Instantly">
+    <meta property="og:description" content="Create a QR code from a website address or text in seconds. Generate it free in your browser, then download and share the image without signing up today.">
+    <meta property="og:url" content="https://aifreekit.vercel.app/qr-code-generator.html">
+    <meta property="og:image" content="https://aifreekit.vercel.app/logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Free QR Code Generator Online | Create Codes Instantly">
+    <meta name="twitter:description" content="Create a QR code from a website address or text in seconds. Generate it free in your browser, then download and share the image without signing up today.">
+    <meta name="twitter:image" content="https://aifreekit.vercel.app/logo.png">
+    <!-- TODO: Replace the placeholder with your Google Search Console verification token. -->
+    <meta name="google-site-verification" content="REPLACE_WITH_GSC_VERIFICATION_TOKEN">
+    <!-- TODO: Add your GA4 Measurement ID (G-XXXXXXXXXX) before enabling this commented tag site-wide.
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+    -->
     <link rel="stylesheet" href="style.css">
     <style>
         .page-container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
@@ -26,6 +43,12 @@
         .article-box p { color: #ccc; line-height: 1.8; margin-bottom: 15px; }
         .article-box ul, .article-box ol { color: #ccc; margin-left: 20px; margin-bottom: 15px; line-height: 1.8; }
     </style>
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aifreekit.vercel.app/"},{"@type":"ListItem","position":2,"name":"QR Code Generator","item":"https://aifreekit.vercel.app/qr-code-generator.html"}]}
+    </script>
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Generator","url":"https://aifreekit.vercel.app/qr-code-generator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","description":"Create a QR code from a website address or text in seconds. Generate it free in your browser, then download and share the image without signing up.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    </script>
 </head>
 <body>
 
@@ -39,6 +62,7 @@
             ← Back to Home
         </button>
     </header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">QR Code Generator</span></nav>
 
     <div class="page-container">
         
@@ -55,7 +79,7 @@
 
         <!-- ARTICLE SECTION (SEO CONTENT) -->
         <div class="article-box">
-            <h1>Free Online QR Code Generator</h1>
+            <h2>Free Online QR Code Generator</h2>
             <p>QR codes have become an essential part of our daily lives. From scanning restaurant menus to making digital payments, QR (Quick Response) codes are everywhere. With our free <b>QR Code Generator</b>, you can create your own high-quality QR codes in seconds without any signup or watermark.</p>
             
             <h2>What Can You Do with a QR Code?</h2>
@@ -82,6 +106,9 @@
 
     </div>
 
+
+        <section class="related-tools" aria-labelledby="related-tools-title"><h2 id="related-tools-title">Related tools</h2><ul><li><a href="image-compressor.html">Image Compressor</a></li><li><a href="password-generator.html">Password Generator</a></li><li><a href="word-counter.html">Word Counter</a></li><li><a href="emi-calculator.html">EMI Calculator</a></li></ul><p>Browse practical tutorials in the <a href="blog.html">AIFreeKit tools blog</a>.</p></section>
+
     <!-- FOOTER -->
     <footer class="footer">
         <p>Made with ❤️ | © 2026 AIFreeKit</p>
@@ -101,7 +128,7 @@
             // Using a free API to generate the QR code
             var url = 'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=' + encodeURIComponent(text);
             
-            result.innerHTML = '<img src="' + url + '" style="border-radius:10px;background:white;padding:10px;max-width:100%;"><br>' +
+            result.innerHTML = '<img src="' + url + '" width="250" height="250" loading="lazy" decoding="async" alt="Generated QR code" style="border-radius:10px;background:white;padding:10px;max-width:100%;"><br>' +
                                '<p style="color:#00d4ff;margin-top:10px;font-size:0.9rem;">✅ Long-press on image to download</p>';
         }
     </script>

@@ -504,3 +504,19 @@ body {
         gap: 10px;
     }
 }
+
+
+/* Phase 1 SEO navigation and readable internal link sections */
+.breadcrumbs { max-width: 1200px; margin: 0 auto; padding: 12px 20px 0; color: #aaa; font-size: .9rem; }
+.breadcrumbs a, .home-overview a, .related-tools a { color: #00d4ff; }
+.breadcrumbs span[aria-current="page"] { color: #ddd; }
+.home-overview { max-width: 1000px; margin: 35px auto; padding: 24px; color: #ccc; line-height: 1.8; }
+.home-overview h2 { color: #00d4ff; margin: 16px 0 8px; }
+.home-tool-links { padding-left: 24px; }
+.related-tools, .blog-list { max-width: 800px; margin: 25px auto; padding: 22px; background: #1a1a2e; border: 1px solid #2a2a4a; border-radius: 15px; }
+.related-tools h2 { color: #00d4ff; margin-bottom: 12px; }
+.related-tools ul { display: flex; flex-wrap: wrap; gap: 10px 25px; padding: 0 0 0 20px; }
+.related-tools p { margin-top: 14px; color: #ccc; }
+.blog-intro { color: #aaa; text-align: center; margin: 0 0 24px; }
+.blog-card .read-more { text-decoration: underline; }
+@media (max-width: 600px) { .breadcrumbs { padding-inline: 16px; } .home-overview { padding: 18px; } .related-tools, .blog-list { margin: 20px 12px; padding: 18px; } }
