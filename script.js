@@ -481,28 +481,257 @@ function generateCaption() {
 // ==========================================
 // TOOL 14: BIO GENERATOR
 // ==========================================
+var bioGenerationNumber = 0;
+
 function loadBio() {
-    modalBody.innerHTML = '<input type="text" id="bioName" placeholder="Your Name">' +
-        '<input type="text" id="bioJob" placeholder="Your Profession (e.g., Developer, Student)">' +
-        '<button onclick="generateBio()">Generate Bio</button>' +
-        '<div id="bioResult" style="margin-top:15px;"></div>';
+    bioGenerationNumber = 0;
+    modalBody.innerHTML = `
+        <section class="bio-generator" aria-label="Social profile bio builder">
+            <p class="bio-lead">Build a profile bio that sounds like you. Mix your details, platform, tone and call to action—then compare three ready-to-copy versions.</p>
+            <div class="bio-form-grid">
+                <label class="bio-field">Name or display name <span>optional</span>
+                    <input type="text" id="bioName" maxlength="40" placeholder="e.g. Ayesha Khan" autocomplete="name">
+                </label>
+                <label class="bio-field">What do you do?
+                    <input type="text" id="bioJob" maxlength="50" placeholder="e.g. Photographer, Student, Coach">
+                </label>
+                <label class="bio-field">Your niche or topic
+                    <input type="text" id="bioNiche" maxlength="50" placeholder="e.g. travel, skincare, design">
+                </label>
+                <label class="bio-field">Location <span>optional</span>
+                    <input type="text" id="bioLocation" maxlength="35" placeholder="e.g. Lahore, Pakistan">
+                </label>
+                <label class="bio-field">Platform
+                    <select id="bioPlatform" onchange="updateBioPlatformHint()">
+                        <option value="instagram">Instagram · 150 chars</option>
+                        <option value="tiktok">TikTok · 80 chars</option>
+                        <option value="x">X · 160 chars</option>
+                        <option value="youtube">YouTube · 1,000 chars</option>
+                        <option value="linkedin">LinkedIn · 220 chars</option>
+                        <option value="facebook">Facebook · 101 chars</option>
+                        <option value="threads">Threads · 150 chars</option>
+                        <option value="pinterest">Pinterest · 160 chars</option>
+                    </select>
+                </label>
+                <label class="bio-field">Writing style
+                    <select id="bioStyle">
+                        <option value="creator">Creator</option>
+                        <option value="professional">Professional</option>
+                        <option value="minimal">Minimalist</option>
+                        <option value="aesthetic">Aesthetic</option>
+                        <option value="playful">Playful</option>
+                        <option value="motivational">Motivational</option>
+                        <option value="entrepreneur">Entrepreneur</option>
+                        <option value="storyteller">Storyteller</option>
+                    </select>
+                </label>
+                <label class="bio-field">What should visitors do?
+                    <select id="bioGoal">
+                        <option value="follow">Follow along</option>
+                        <option value="work">Ask about working together</option>
+                        <option value="portfolio">See my work</option>
+                        <option value="message">Say hello in DMs</option>
+                        <option value="subscribe">Subscribe for updates</option>
+                        <option value="shop">Explore my shop</option>
+                    </select>
+                </label>
+                <label class="bio-field">Link or username <span>optional</span>
+                    <input type="text" id="bioLink" maxlength="60" placeholder="e.g. yoursite.com or @yourhandle">
+                </label>
+                <label class="bio-field bio-wide">Custom call to action <span>optional</span>
+                    <input type="text" id="bioCustomCta" maxlength="55" placeholder="e.g. New work every Friday ↓">
+                </label>
+            </div>
+            <div class="bio-options" role="group" aria-label="Bio extras">
+                <label><input type="checkbox" id="bioUseEmoji" checked> Add a few emojis</label>
+                <label><input type="checkbox" id="bioUseHashtag"> Add one topic hashtag</label>
+            </div>
+            <p class="bio-platform-hint" id="bioPlatformHint" aria-live="polite">Instagram bios have a 150-character limit. Counts are approximate.</p>
+            <div class="bio-actions">
+                <button type="button" class="bio-generate-button" onclick="generateBio()">✨ Create 3 bio ideas</button>
+                <button type="button" class="bio-secondary-button" onclick="copyAllBios()">Copy all options</button>
+            </div>
+            <p class="bio-status" id="bioStatus" role="status" aria-live="polite"></p>
+            <div id="bioResult" class="bio-results" aria-live="polite">
+                <div class="bio-empty-state"><span aria-hidden="true">✍️</span><strong>Your bio ideas will appear here</strong><p>Fill in a role or topic, choose a style, and create three options to compare.</p></div>
+            </div>
+        </section>`;
+}
+
+function updateBioPlatformHint() {
+    var platform = document.getElementById('bioPlatform').value;
+    var limits = { instagram: 150, tiktok: 80, x: 160, youtube: 1000, linkedin: 220, facebook: 101, threads: 150, pinterest: 160 };
+    var label = document.querySelector('#bioPlatform option:checked');
+    var hint = document.getElementById('bioPlatformHint');
+    if (hint) hint.textContent = (label ? label.textContent.split(' · ')[0] : 'This platform') + ' bios have a ' + limits[platform] + '-character limit. Counts are approximate.';
 }
 
 function generateBio() {
-    var name = document.getElementById('bioName').value.trim() || '✨';
-    var job = document.getElementById('bioJob').value.trim() || 'Dreamer';
-    var bios = [
-        "✨ " + name + " | " + job + " 💻\n📍 India\n🔗 Link below",
-        "💫 " + job + " by day, dreamer by night.\n👤 " + name,
-        "🚀 " + name + "\nTurning ideas into reality.\n👇 DM for collab",
-        "✨ " + job + " | " + name + "\n💖 Positive vibes only",
-        "🎯 " + name + "\n" + job + " 📚\n💡 Keep learning",
-        "🌙 " + name + " \n" + job + "\n📩 DM for business"
-    ];
-    var randomBio = bios[Math.floor(Math.random() * bios.length)];
-    document.getElementById('bioResult').innerHTML = '<div style="background:#0f0f1a;padding:15px;border-radius:10px;white-space:pre-wrap;color:#00d4ff;">' + randomBio + '</div>' +
-        '<button onclick="navigator.clipboard.writeText(\'' + randomBio.replace(/\n/g, '\\n') + '\');this.textContent=\'✅ Copied!\'">📋 Copy Bio</button>';
+    var profile = {
+        name: document.getElementById('bioName').value.trim(),
+        job: document.getElementById('bioJob').value.trim(),
+        niche: document.getElementById('bioNiche').value.trim(),
+        location: document.getElementById('bioLocation').value.trim(),
+        link: document.getElementById('bioLink').value.trim(),
+        cta: document.getElementById('bioCustomCta').value.trim(),
+        goal: document.getElementById('bioGoal').value,
+        style: document.getElementById('bioStyle').value,
+        platform: document.getElementById('bioPlatform').value,
+        emojis: document.getElementById('bioUseEmoji').checked,
+        hashtag: document.getElementById('bioUseHashtag').checked
+    };
+    if (!profile.job && !profile.niche && !profile.name) {
+        document.getElementById('bioStatus').textContent = 'Add your name, what you do, or a topic so the bio feels personal.';
+        document.getElementById('bioJob').focus();
+        return;
+    }
+
+    var limits = { instagram: 150, tiktok: 80, x: 160, youtube: 1000, linkedin: 220, facebook: 101, threads: 150, pinterest: 160 };
+    var maxLength = limits[profile.platform] || 150;
+    var subject = profile.niche || profile.job || 'new ideas';
+    var role = profile.job || 'Creator';
+    var hooks = {
+        creator: [
+            'Creating ' + subject + ' and sharing what I learn.',
+            'Ideas, process and stories from ' + subject + '.',
+            'Making things around ' + subject + ', one post at a time.'
+        ],
+        professional: [
+            role + ' focused on ' + subject + '.',
+            'Turning ' + subject + ' into thoughtful, useful work.',
+            'Helping people move forward with ' + subject + '.'
+        ],
+        minimal: [role + ' · ' + subject, 'Less noise. More ' + subject + '.', 'Here for the work and the little things.'],
+        aesthetic: [
+            'A little corner for ' + subject + ' and everyday moments.',
+            'Finding beauty in the everyday and ' + subject + '.',
+            'A softer take on ' + subject + '.'
+        ],
+        playful: [
+            'Making ' + subject + ' a little more fun.',
+            'Here for good ideas, bad puns and ' + subject + '.',
+            'Part-time ' + role + ', full-time fan of ' + subject + '.'
+        ],
+        motivational: [
+            'Learning, building and growing through ' + subject + '.',
+            'Curious today. Better tomorrow.',
+            'Small steps, big plans, lots of ' + subject + '.'
+        ],
+        entrepreneur: [
+            'Building with purpose in ' + subject + '.',
+            'Ideas to impact—one step at a time.',
+            'Helping turn ' + subject + ' ideas into action.'
+        ],
+        storyteller: [
+            'Stories, lessons and moments from ' + subject + '.',
+            'Sharing the journey, not just the highlights.',
+            'Real-life notes on ' + subject + ' and everything around it.'
+        ]
+    };
+    var hooksForStyle = hooks[profile.style] || hooks.creator;
+    var goalLines = {
+        follow: ['Follow along for more.', 'More ideas here—come say hi.', 'Join me for the next chapter.'],
+        work: ['Open to thoughtful collaborations.', 'Let’s make something useful together.', 'Available for selected projects.'],
+        portfolio: ['A few things I’ve made ↓', 'See the latest work below.', 'Explore what I’m creating.'],
+        message: ['My DMs are open.', 'Questions or ideas? Say hello.', 'Let’s connect in the DMs.'],
+        subscribe: ['Fresh notes and updates below.', 'Subscribe for the next update.', 'New ideas, delivered now and then.'],
+        shop: ['Find your next favourite below.', 'Browse the collection ↓', 'Made with care—shop here.']
+    };
+    var emojiByStyle = { creator: '✨', professional: '💼', minimal: '✦', aesthetic: '🌿', playful: '😄', motivational: '🚀', entrepreneur: '⚡', storyteller: '📖' };
+    var topicTag = subject.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 24);
+    var result = document.getElementById('bioResult');
+    result.textContent = '';
+    bioGenerationNumber++;
+    window.bioGeneratedOptions = [];
+
+    for (var i = 0; i < 3; i++) {
+        var rotation = (bioGenerationNumber + i - 1) % hooksForStyle.length;
+        var hook = hooksForStyle[rotation];
+        var leading = profile.name ? (profile.emojis ? emojiByStyle[profile.style] + ' ' : '') + profile.name + (profile.job ? ' · ' + profile.job : '') : (profile.emojis ? emojiByStyle[profile.style] + ' ' : '') + (profile.job || 'Creative mind');
+        var core = [leading, hook];
+        var optional = [];
+        if (profile.location) optional.push((profile.emojis ? '📍 ' : '') + profile.location);
+        var ctaList = goalLines[profile.goal] || goalLines.follow;
+        optional.push(profile.cta || ctaList[rotation]);
+        if (profile.link) optional.push((profile.emojis ? '🔗 ' : '') + profile.link);
+        if (profile.hashtag && topicTag) optional.push('#' + topicTag);
+        var allLines = core.concat(optional);
+        while (allLines.length > core.length && bioCharacterCount(allLines.join('\n')) > maxLength) allLines.pop();
+        var bioText = allLines.join('\n');
+        if (bioCharacterCount(bioText) > maxLength) bioText = bioFitText(bioText, maxLength);
+        window.bioGeneratedOptions.push(bioText);
+
+        var card = document.createElement('article');
+        card.className = 'bio-card';
+        var cardHead = document.createElement('div');
+        cardHead.className = 'bio-card-head';
+        var title = document.createElement('strong');
+        title.textContent = ['Option A', 'Option B', 'Option C'][i];
+        var counter = document.createElement('span');
+        counter.className = 'bio-counter';
+        counter.textContent = bioCharacterCount(bioText) + ' / ' + maxLength + ' chars';
+        var preview = document.createElement('p');
+        preview.className = 'bio-preview';
+        preview.textContent = bioText;
+        var copy = document.createElement('button');
+        copy.type = 'button';
+        copy.className = 'bio-copy-button';
+        copy.textContent = '📋 Copy this bio';
+        copy.addEventListener('click', function (text, button) {
+            return function () { copyBioText(text, button); };
+        }(bioText, copy));
+        cardHead.appendChild(title);
+        cardHead.appendChild(counter);
+        card.appendChild(cardHead);
+        card.appendChild(preview);
+        card.appendChild(copy);
+        result.appendChild(card);
+    }
+    document.getElementById('bioStatus').textContent = 'Three ' + profile.style + ' bio ideas are ready for ' + profile.platform + '.';
 }
+
+function bioCharacterCount(text) {
+    return Array.from(text).length;
+}
+
+function bioFitText(text, maxLength) {
+    var points = Array.from(text);
+    return points.slice(0, Math.max(0, maxLength - 1)).join('').trimEnd() + '…';
+}
+
+async function copyBioText(text, button) {
+    var status = document.getElementById('bioStatus');
+    try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = '✅ Copied';
+        if (status) status.textContent = 'Bio copied to clipboard.';
+    } catch (error) {
+        var temporary = document.createElement('textarea');
+        temporary.value = text;
+        temporary.setAttribute('readonly', '');
+        temporary.style.position = 'fixed';
+        temporary.style.opacity = '0';
+        document.body.appendChild(temporary);
+        temporary.select();
+        var copied = document.execCommand('copy');
+        temporary.remove();
+        button.textContent = copied ? '✅ Copied' : 'Copy failed';
+        if (status) status.textContent = copied ? 'Bio copied to clipboard.' : 'Clipboard access was blocked by the browser.';
+    }
+    setTimeout(function () { button.textContent = '📋 Copy this bio'; }, 1600);
+}
+
+async function copyAllBios() {
+    var options = window.bioGeneratedOptions || [];
+    if (!options.length) {
+        document.getElementById('bioStatus').textContent = 'Create your bio ideas first, then you can copy them together.';
+        return;
+    }
+    var button = document.querySelector('.bio-secondary-button');
+    await copyBioText(options.join('\n\n---\n\n'), button);
+    if (button) setTimeout(function () { button.textContent = 'Copy all options'; }, 1600);
+}
+
 // ==========================================
 // TOOL 15: HASHTAG GENERATOR
 // ==========================================
