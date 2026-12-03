@@ -72,12 +72,13 @@
         <!-- TOOL SECTION -->
         <div class="tool-box">
             <h1 style="color: #00d4ff; margin-bottom: 20px;">Age Calculator by Date of Birth</h1>
-            <p style="color: #aaa; margin-bottom: 20px; font-size: 0.95rem;">Enter your Date of Birth to calculate your exact age.</p>
+            <p id="age-help" style="color: #aaa; margin-bottom: 20px; font-size: 0.95rem;">Enter your date of birth to calculate your age as of today.</p>
             
-            <input type="date" id="dobInput">
+            <label for="dobInput">Date of birth</label>
+            <input type="date" id="dobInput" aria-describedby="age-help">
             <button onclick="calculateMyAge()">Calculate Age</button>
             
-            <div id="ageResult" style="display: none; margin-top: 20px; background: #0f0f1a; padding: 20px; border-radius: 10px; border: 1px solid #00d4ff;"></div>
+            <div id="ageResult" role="status" aria-live="polite" style="display: none; margin-top: 20px; background: #0f0f1a; padding: 20px; border-radius: 10px; border: 1px solid #00d4ff;"></div>
         </div>
 
         <!-- ARTICLE SECTION (SEO CONTENT) -->
@@ -113,44 +114,25 @@
         <p>Made with ❤️ | © 2026 AIFreeKit</p>
     </footer>
 
+    <script src="calculator-utils.js"></script>
     <!-- Age Calculator Script -->
     <script>
         function calculateMyAge() {
             var dob = document.getElementById('dobInput').value;
             var resultBox = document.getElementById('ageResult');
-            
+            resultBox.style.display = 'block';
             if (!dob) {
-                resultBox.style.display = 'block';
-                resultBox.innerHTML = '<p style="color:#ff4757; font-weight:bold;">⚠️ Please select your Date of Birth!</p>';
+                resultBox.innerHTML = '<p style="color:#ff4757;font-weight:bold;">⚠️ Please select your Date of Birth.</p>';
                 return;
             }
-            
-            var birthDate = new Date(dob);
-            var today = new Date();
-            
-            var years = today.getFullYear() - birthDate.getFullYear();
-            var months = today.getMonth() - birthDate.getMonth();
-            var days = today.getDate() - birthDate.getDate();
-            
-            if (days < 0) {
-                months--;
-                // Get days in the previous month
-                var prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
-                days += prevMonth.getDate();
+            try {
+                var age = AIFreeKitCalculators.calculateAge(dob);
+                resultBox.innerHTML = '<h3 style="color:#00ff88;font-size:1.5rem;margin-bottom:10px;">' + age.years + ' Years, ' + age.months + ' Months, ' + age.days + ' Days</h3>' +
+                    '<p style="color:#aaa;font-size:.9rem;">Total Days Lived: <b style="color:#fff;">' + age.totalDays.toLocaleString() + '</b></p>' +
+                    '<p style="color:#aaa;font-size:.9rem;">Total Hours Lived: <b style="color:#fff;">' + age.totalHours.toLocaleString() + '</b></p>';
+            } catch (error) {
+                resultBox.innerHTML = '<p style="color:#ff4757;font-weight:bold;">⚠️ ' + error.message + '</p>';
             }
-            
-            if (months < 0) {
-                years--;
-                months += 12;
-            }
-            
-            var totalDays = Math.floor((today - birthDate) / (1000 * 60 * 60 * 24));
-            var totalHours = totalDays * 24;
-            
-            resultBox.style.display = 'block';
-            resultBox.innerHTML = '<h3 style="color: #00ff88; font-size: 1.5rem; margin-bottom: 10px;">' + years + ' Years, ' + months + ' Months, ' + days + ' Days</h3>' +
-                                  '<p style="color: #aaa; font-size: 0.9rem;">Total Days Lived: <b style="color:#fff;">' + totalDays.toLocaleString() + '</b></p>' +
-                                  '<p style="color: #aaa; font-size: 0.9rem;">Total Hours Lived: <b style="color:#fff;">' + totalHours.toLocaleString() + '</b></p>';
         }
     </script>
 </body>

@@ -32,7 +32,8 @@
         /* Tool Design */
         .tool-box { background: #1a1a2e; padding: 30px 20px; border-radius: 15px; border: 1px solid #2a2a4a; text-align: center; margin-bottom: 30px; }
         .tool-box input { width: 100%; padding: 15px; border-radius: 10px; border: 2px solid #2a2a4a; background: #0f0f1a; color: #fff; font-size: 1rem; margin-bottom: 15px; outline: none; }
-        .tool-box input:focus { border-color: #00d4ff; }
+        .tool-box input:focus, .tool-box select:focus { border-color: #00d4ff; }
+        .tool-box select { width:100%; padding:15px; border-radius:10px; border:2px solid #2a2a4a; background:#0f0f1a; color:#fff; font-size:1rem; margin-bottom:15px; outline:none; }
         .tool-box button { width: 100%; padding: 15px; border: none; border-radius: 10px; background: linear-gradient(135deg, #00d4ff, #a855f7); color: #fff; font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.3s; }
         .tool-box button:hover { transform: translateY(-2px); }
         
@@ -74,12 +75,17 @@
             <h1 style="color: #00d4ff; margin-bottom: 20px;">Online EMI Calculator</h1>
             <p style="color: #aaa; margin-bottom: 20px; font-size: 0.95rem;">Calculate your monthly loan installment easily.</p>
             
-            <input type="number" id="loanAmount" placeholder="Loan Amount (e.g., 500000)">
-            <input type="number" id="interestRate" placeholder="Interest Rate % (e.g., 10)">
-            <input type="number" id="loanTenure" placeholder="Tenure in Months (e.g., 60)">
+            <label for="loanAmount">Loan amount</label>
+            <input type="number" id="loanAmount" min="0.01" step="any" placeholder="e.g., 500000">
+            <label for="interestRate">Annual interest rate (%)</label>
+            <input type="number" id="interestRate" min="0" step="any" placeholder="e.g., 10">
+            <label for="loanTenure">Tenure in months</label>
+            <input type="number" id="loanTenure" min="1" step="1" placeholder="e.g., 60">
+            <label for="loanCurrency">Currency</label>
+            <select id="loanCurrency" aria-label="Currency"><option value="PKR">PKR</option><option value="USD">USD</option><option value="INR">INR</option><option value="GBP">GBP</option><option value="EUR">EUR</option></select>
             <button onclick="calculateLoanEMI()">Calculate EMI</button>
             
-            <div id="emiResult" style="display: none; margin-top: 20px; background: #0f0f1a; padding: 20px; border-radius: 10px; border: 1px solid #00d4ff;"></div>
+            <div id="emiResult" role="status" aria-live="polite" style="display: none; margin-top: 20px; background: #0f0f1a; padding: 20px; border-radius: 10px; border: 1px solid #00d4ff;"></div>
         </div>
 
         <!-- ARTICLE SECTION (SEO CONTENT) -->
@@ -118,28 +124,25 @@
         <p>Made with ❤️ | © 2026 AIFreeKit</p>
     </footer>
 
+    <script src="calculator-utils.js"></script>
     <!-- EMI Calculator Script -->
     <script>
         function calculateLoanEMI() {
-            var P = parseFloat(document.getElementById('loanAmount').value);
-            var R = parseFloat(document.getElementById('interestRate').value) / 12 / 100;
-            var N = parseFloat(document.getElementById('loanTenure').value);
             var resultBox = document.getElementById('emiResult');
-            
-            if (!P || !R || !N) {
-                resultBox.style.display = 'block';
-                resultBox.innerHTML = '<p style="color:#ff4757; font-weight:bold;">⚠️ Please fill all the fields!</p>';
-                return;
-            }
-            
-            var emi = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
-            var totalPayment = emi * N;
-            var totalInterest = totalPayment - P;
-            
             resultBox.style.display = 'block';
-            resultBox.innerHTML = '<h3 style="color: #00ff88; font-size: 1.5rem; margin-bottom: 10px;">Monthly EMI: $' + emi.toFixed(2) + '</h3>' +
-                                  '<p style="color: #aaa; font-size: 0.9rem;">Total Interest: <b style="color:#ff6b9d;">$' + totalInterest.toFixed(2) + '</b></p>' +
-                                  '<p style="color: #aaa; font-size: 0.9rem;">Total Payment: <b style="color:#fff;">$' + totalPayment.toFixed(2) + '</b></p>';
+            try {
+                var values = AIFreeKitCalculators.calculateEmi(
+                    document.getElementById('loanAmount').value,
+                    document.getElementById('interestRate').value,
+                    document.getElementById('loanTenure').value
+                );
+                var currency = document.getElementById('loanCurrency').value;
+                resultBox.innerHTML = '<h3 style="color:#00ff88;font-size:1.5rem;margin-bottom:10px;">Monthly EMI: ' + AIFreeKitCalculators.formatCurrency(values.emi, currency) + '</h3>' +
+                    '<p style="color:#aaa;font-size:.9rem;">Total Interest: <b style="color:#ff6b9d;">' + AIFreeKitCalculators.formatCurrency(values.totalInterest, currency) + '</b></p>' +
+                    '<p style="color:#aaa;font-size:.9rem;">Total Payment: <b style="color:#fff;">' + AIFreeKitCalculators.formatCurrency(values.totalPayment, currency) + '</b></p>';
+            } catch (error) {
+                resultBox.innerHTML = '<p style="color:#ff4757;font-weight:bold;">⚠️ ' + error.message + '</p>';
+            }
         }
     </script>
 </body>
