@@ -6,18 +6,18 @@
     <!-- SEO Title -->
     <title>Free Image Compressor: Reduce Image Size | AIFreeKit</title>
     <!-- SEO Meta Description -->
-    <meta name="description" content="Compress JPG, PNG and WebP images in your browser with a quality control. Reduce image size for websites, email and uploads, with no account needed online.">
+    <meta name="description" content="Compress, resize and convert JPG, PNG and WebP images in your browser. Process several files, preview size changes and download locally with no uploads.">
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="canonical" href="https://aifreekit.vercel.app/image-compressor.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AIFreeKit">
     <meta property="og:title" content="Free Image Compressor: Reduce Image Size | AIFreeKit">
-    <meta property="og:description" content="Compress JPG, PNG and WebP images in your browser with a quality control. Reduce image size for websites, email and uploads, with no account needed online.">
+    <meta property="og:description" content="Compress, resize and convert JPG, PNG and WebP images in your browser. Process several files, preview size changes and download locally with no uploads.">
     <meta property="og:url" content="https://aifreekit.vercel.app/image-compressor.html">
     <meta property="og:image" content="https://aifreekit.vercel.app/logo.png">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Free Image Compressor: Reduce Image Size | AIFreeKit">
-    <meta name="twitter:description" content="Compress JPG, PNG and WebP images in your browser with a quality control. Reduce image size for websites, email and uploads, with no account needed online.">
+    <meta name="twitter:description" content="Compress, resize and convert JPG, PNG and WebP images in your browser. Process several files, preview size changes and download locally with no uploads.">
     <meta name="twitter:image" content="https://aifreekit.vercel.app/logo.png">
     <!-- TODO: Replace the placeholder with your Google Search Console verification token. -->
     <meta name="google-site-verification" content="REPLACE_WITH_GSC_VERIFICATION_TOKEN">
@@ -41,15 +41,45 @@
         .article-box h1 { color: #00d4ff; margin-bottom: 20px; text-align: left; font-size: 1.8rem; }
         .article-box p { color: #ccc; line-height: 1.8; margin-bottom: 15px; }
         .article-box ul, .article-box ol { color: #ccc; margin-left: 20px; margin-bottom: 15px; line-height: 1.8; }
+
+        .compressor-intro { color:#b8c2d6; margin:0 auto 20px; max-width:620px; }
+        .drop-zone { display:grid; justify-items:center; gap:8px; padding:22px 16px; border:2px dashed #00d4ff; border-radius:14px; background:#10172a; color:#f1f5f9; cursor:pointer; transition:background .2s,border-color .2s; }
+        .drop-zone.is-dragging { background:#152744; border-color:#a855f7; }
+        .drop-zone span:last-of-type { color:#9aa7bd; font-size:.85rem; }
+        .drop-icon { font-size:1.7rem; }
+        .drop-zone input[type=file] { width:min(100%,420px); padding:10px; border:1px solid #334155; border-radius:8px; background:#0b1020; color:#fff; }
+        .file-summary,.format-note,.compress-status { color:#aeb9cc; font-size:.88rem; margin:10px 0; }
+        .compressor-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:18px 0 8px; text-align:left; }
+        .compressor-controls > label { display:grid; align-content:start; gap:7px; color:#e7eaf2; font-size:.87rem; font-weight:600; }
+        .compressor-controls select,.compressor-controls input[type=number] { width:100%; min-height:42px; padding:9px 10px; border:1px solid #334155; border-radius:8px; background:#0f0f1a; color:#fff; }
+        .compressor-controls input[type=range] { width:100%; accent-color:#00d4ff; }
+        .compressor-controls .ratio-option { display:flex; align-items:center; gap:9px; }
+        .ratio-option input { width:18px; height:18px; accent-color:#00d4ff; }
+        .format-note { text-align:left; margin:10px 0 16px; }
+        .compressor-actions { display:flex; flex-wrap:wrap; gap:10px; }
+        .compressor-actions button { width:auto; flex:1 1 190px; min-height:48px; margin:0; }
+        .secondary-compress { border:1px solid #475569!important; background:#202a44!important; }
+        .compress-status:empty { display:none; }
+        .compress-results { display:grid; gap:14px; margin-top:18px; text-align:left; }
+        .result-card { display:grid; grid-template-columns:minmax(120px,180px) minmax(0,1fr); gap:16px; align-items:center; padding:14px; border:1px solid #2a2a4a; border-radius:12px; background:#0e1424; }
+        .result-card img { display:block; width:100%; max-height:150px; object-fit:contain; border-radius:8px; background:#fff; }
+        .result-info { min-width:0; }
+        .result-info h3 { color:#eaf8ff; font-size:1rem; overflow-wrap:anywhere; margin:0 0 8px; }
+        .result-info p { color:#b7c1d3; font-size:.87rem; margin:4px 0; }
+        .result-info .saving { color:#70f0ac; font-weight:700; }
+        .result-info .larger { color:#ffd166; font-weight:700; }
+        .result-download { display:inline-block; margin-top:9px; padding:10px 14px; border-radius:8px; background:#00ff88; color:#06140c; font-weight:700; text-decoration:none; }
+        .result-error { grid-column:1/-1; color:#ff8791; overflow-wrap:anywhere; }
+        @media(max-width:560px) { .compressor-controls { grid-template-columns:1fr; } .result-card { grid-template-columns:1fr; } .result-card img { max-height:210px; } }
     </style>
     <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aifreekit.vercel.app/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://aifreekit.vercel.app/#toolsContainer"},{"@type":"ListItem","position":3,"name":"Image Compressor","item":"https://aifreekit.vercel.app/image-compressor.html"}]}
 </script>
     <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Image Compressor","url":"https://aifreekit.vercel.app/image-compressor.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","description":"Compress JPG, PNG and WebP images in your browser with a quality control. Reduce file size for websites, email or uploads without installing software or creating an account.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Image Compressor","url":"https://aifreekit.vercel.app/image-compressor.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","description":"Compress, resize and convert JPG, PNG and WebP images in your browser. Process several files, preview size changes and download locally with no uploads.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
     </script>
     <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this tool free?","acceptedAnswer":{"@type":"Answer","text":"Yes, our Image Compressor is 100% free with no limits."}},{"@type":"Question","name":"Are my photos uploaded to your server?","acceptedAnswer":{"@type":"Answer","text":"No, our tool processes images directly in your browser. Your privacy is safe."}},{"@type":"Question","name":"What image formats are supported?","acceptedAnswer":{"@type":"Answer","text":"We support JPG, PNG, and WebP formats."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this tool free?","acceptedAnswer":{"@type":"Answer","text":"Yes, our Image Compressor is 100% free with no limits."}},{"@type":"Question","name":"Are my photos uploaded to your server?","acceptedAnswer":{"@type":"Answer","text":"No, our tool processes images directly in your browser. Your privacy is safe."}},{"@type":"Question","name":"Which image formats can I use?","acceptedAnswer":{"@type":"Answer","text":"Your browser can decode common image files such as JPG, PNG, WebP and GIF. You can export as JPEG, PNG or WebP. Animated images are converted as a still frame."}}]}
     </script>
 </head>
 <body>
@@ -68,24 +98,52 @@
 
     <div class="page-container">
         
-        <!-- TOOL SECTION -->
-        <div class="tool-box">
-            <h1 style="color: #00d4ff; margin-bottom: 20px;">Free Online Image Compressor</h1>
-            <p style="color: #aaa; margin-bottom: 20px; font-size: 0.95rem;">Select an image to reduce its file size instantly.</p>
-            
-            <input type="file" id="imgInput" accept="image/*">
-            
-            <label style="color: #fff; font-size: 0.9rem; display: block; margin-bottom: 5px;">Quality: <span id="qualityVal">70</span>%</label>
-            <input type="range" id="qualityRange" min="10" max="100" value="70" oninput="document.getElementById('qualityVal').textContent = this.value" style="width: 100%; margin-bottom: 15px;">
-            
-            <button onclick="compressTheImage()">Compress Image</button>
-            
-            <div id="imgResult" style="display: none; margin-top: 20px; background: #0f0f1a; padding: 20px; border-radius: 10px; border: 1px solid #00d4ff;"></div>
-        </div>
+        <!-- Browser-only image compressor and format converter -->
+        <section class="tool-box compressor-app" aria-labelledby="compressor-heading">
+            <h1 id="compressor-heading" style="color:#00d4ff;margin-bottom:12px;">Free Online Image Compressor</h1>
+            <p class="compressor-intro">Compress, resize or convert pictures right in your browser. Your images stay on your device.</p>
+
+            <label class="drop-zone" id="dropZone" for="imgInput">
+                <span class="drop-icon" aria-hidden="true">⬆️</span>
+                <strong>Drop images here or choose files</strong>
+                <span>JPG, PNG, WebP, GIF and other browser-supported image files · multiple files supported</span>
+                <input type="file" id="imgInput" accept="image/*" multiple>
+            </label>
+            <p id="fileSummary" class="file-summary" aria-live="polite">No images selected yet.</p>
+
+            <div class="compressor-controls" aria-label="Compression and resize settings">
+                <label for="outputFormat">Output format
+                    <select id="outputFormat">
+                        <option value="auto">Keep original format when supported</option>
+                        <option value="image/jpeg">JPEG</option>
+                        <option value="image/png">PNG</option>
+                        <option value="image/webp">WebP</option>
+                    </select>
+                </label>
+                <label for="qualityRange">Quality <span id="qualityVal">80</span>%
+                    <input type="range" id="qualityRange" min="10" max="100" value="80">
+                </label>
+                <label for="maxWidth">Max width (px)
+                    <input type="number" id="maxWidth" min="1" max="12000" inputmode="numeric" placeholder="Original width">
+                </label>
+                <label for="maxHeight">Max height (px)
+                    <input type="number" id="maxHeight" min="1" max="12000" inputmode="numeric" placeholder="Original height">
+                </label>
+                <label class="ratio-option" for="keepRatio"><input type="checkbox" id="keepRatio" checked> Keep aspect ratio</label>
+            </div>
+            <p class="format-note">Quality affects JPEG and WebP. PNG keeps lossless image data. Resize limits are optional and never enlarge a source image when aspect ratio is locked.</p>
+
+            <div class="compressor-actions">
+                <button type="button" id="compressButton" class="primary-compress" onclick="compressTheImage()">Compress selected images</button>
+                <button type="button" id="clearButton" class="secondary-compress" onclick="clearCompressor()">Clear</button>
+            </div>
+            <p id="compressStatus" class="compress-status" role="status" aria-live="polite"></p>
+            <div id="imgResult" class="compress-results" aria-live="polite"></div>
+        </section>
 
         <!-- ARTICLE SECTION (SEO CONTENT) -->
         <div class="article-box">
-            <h2>Free Online Image Compressor</h2>
+            <h2>Local Image Compression and Conversion</h2>
             <p>In today's digital world, we often need to upload images to various platforms. Whether it's a job application form, an email attachment, or a website, there is almost always a file size limit (like 2MB or 5MB).</p>
             
             <h2>Why Should You Compress Images?</h2>
@@ -96,18 +154,19 @@
             </ul>
 
             <h2>How to Compress Image Online (Step-by-Step)</h2>
-            <p>You don't need to install any heavy software. You can use our free <b>Image Compressor Tool</b> right here:</p>
+            <p>Choose one or more local images, set an output format, and optionally enter maximum dimensions. Compression runs on your device; the files are not uploaded.</p>
             <ol>
-                <li>Click on the "Select File" button above.</li>
-                <li>Choose the image from your phone or computer.</li>
-                <li>Adjust the quality slider (We recommend 70% for the best balance).</li>
-                <li>Click "Compress Image" and download your new, smaller file.</li>
+                <li>Select or drop one or more images into the upload area.</li>
+                <li>Choose Auto, JPEG, PNG or WebP output.</li>
+                <li>Adjust quality for JPEG/WebP, and optionally set maximum width or height.</li>
+                <li>Press "Compress selected images" and review each result's dimensions and size change.</li>
+                <li>Download the converted image you want to keep.</li>
             </ol>
 
             <h2>Frequently Asked Questions (FAQs)</h2>
             <p><b>Q: Is this tool free?</b><br>Yes, our Image Compressor is 100% free with no limits.</p>
             <p><b>Q: Are my photos uploaded to your server?</b><br>No, our tool processes images directly in your browser. Your privacy is safe.</p>
-            <p><b>Q: What image formats are supported?</b><br>We support JPG, PNG, and WebP formats.</p>
+            <p><b>Q: Which image formats can I use?</b><br>Your browser can decode common image files such as JPG, PNG, WebP and GIF. You can export as JPEG, PNG or WebP. Animated images are converted as a still frame.</p>
         </div>
 
     </div>
@@ -120,44 +179,6 @@
         <p>Made with ❤️ | © 2026 AIFreeKit</p>
     </footer>
 
-    <!-- Image Compressor Script -->
-    <script>
-        function compressTheImage() {
-            var fileInput = document.getElementById('imgInput');
-            var quality = document.getElementById('qualityRange').value / 100;
-            var resultBox = document.getElementById('imgResult');
-            
-            if (!fileInput.files[0]) {
-                resultBox.style.display = 'block';
-                resultBox.innerHTML = '<p style="color:#ff4757; font-weight:bold;">⚠️ Please select an image first!</p>';
-                return;
-            }
-            
-            var file = fileInput.files[0];
-            var reader = new FileReader();
-            
-            reader.onload = function(e) {
-                var img = new Image();
-                img.onload = function() {
-                    var canvas = document.createElement('canvas');
-                    canvas.width = img.width;
-                    canvas.height = img.height;
-                    canvas.getContext('2d').drawImage(img, 0, 0);
-                    
-                    canvas.toBlob(function(blob) {
-                        var url = URL.createObjectURL(blob);
-                        var oldKb = (file.size / 1024).toFixed(1);
-                        var newKb = (blob.size / 1024).toFixed(1);
-                        
-                        resultBox.style.display = 'block';
-                        resultBox.innerHTML = '<p style="color:#00ff88; font-weight:bold;">✅ Compressed: ' + oldKb + ' KB → ' + newKb + ' KB</p>' +
-                                              '<a href="' + url + '" download="compressed.jpg" style="display:inline-block; margin-top:15px; padding:12px 25px; background:#00ff88; color:#000; text-decoration:none; border-radius:10px; font-weight:bold;">⬇️ Download Image</a>';
-                    }, 'image/jpeg', quality);
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-    </script>
+    <script src="image-compressor.js" defer></script>
 </body>
 </html>
