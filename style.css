@@ -520,3 +520,11 @@ body {
 .blog-intro { color: #aaa; text-align: center; margin: 0 0 24px; }
 .blog-card .read-more { text-decoration: underline; }
 @media (max-width: 600px) { .breadcrumbs { padding-inline: 16px; } .home-overview { padding: 18px; } .related-tools, .blog-list { margin: 20px 12px; padding: 18px; } }
+
+
+/* Crawlable homepage tool links and compact descriptions */
+.tool-card { color: inherit; font: inherit; width: 100%; }
+.tool-card-link { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
+.tool-summary { display: block; color: #aaa; font-size: .82rem; line-height: 1.45; margin-top: 8px; }
+.tool-card-link:hover .tool-summary { color: #ddd; }
+.tool-card:focus-visible { outline: 3px solid #00d4ff; outline-offset: 3px; }

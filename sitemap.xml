@@ -1,63 +1,93 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://aifreekit.vercel.app/</loc>
+    <loc>https://aifreekit.vercel.app/about.html</loc>
     <lastmod>2026-12-03</lastmod>
-  </url>
-  <url>
-    <loc>https://aifreekit.vercel.app/blog.html</loc>
-    <lastmod>2026-12-03</lastmod>
-  </url>
-  <url>
-    <loc>https://aifreekit.vercel.app/image-compressor.html</loc>
-    <lastmod>2026-12-03</lastmod>
-  </url>
-  <url>
-    <loc>https://aifreekit.vercel.app/qr-code-generator.html</loc>
-    <lastmod>2026-12-03</lastmod>
-  </url>
-  <url>
-    <loc>https://aifreekit.vercel.app/password-generator.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://aifreekit.vercel.app/age-calculator.html</loc>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aifreekit.vercel.app/emi-calculator.html</loc>
+    <loc>https://aifreekit.vercel.app/blog.html</loc>
     <lastmod>2026-12-03</lastmod>
-  </url>
-  <url>
-    <loc>https://aifreekit.vercel.app/word-counter.html</loc>
-    <lastmod>2026-12-03</lastmod>
-  </url>
-  <url>
-    <loc>https://aifreekit.vercel.app/about.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://aifreekit.vercel.app/contact.html</loc>
     <lastmod>2026-12-03</lastmod>
-  </url>
-  <url>
-    <loc>https://aifreekit.vercel.app/privacy.html</loc>
-    <lastmod>2026-12-03</lastmod>
-  </url>
-  <url>
-    <loc>https://aifreekit.vercel.app/terms.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://aifreekit.vercel.app/cookie.html</loc>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://aifreekit.vercel.app/disclaimer.html</loc>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://aifreekit.vercel.app/emi-calculator.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://aifreekit.vercel.app/faq.html</loc>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://aifreekit.vercel.app/image-compressor.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aifreekit.vercel.app/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://aifreekit.vercel.app/password-generator.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aifreekit.vercel.app/privacy.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://aifreekit.vercel.app/qr-code-generator.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aifreekit.vercel.app/terms.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://aifreekit.vercel.app/word-counter.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

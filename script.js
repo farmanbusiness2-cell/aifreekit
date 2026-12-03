@@ -4,6 +4,7 @@
 // ==========================================
 
 var toolsGrid = document.getElementById('toolsGrid');
+var staticToolCards = toolsGrid ? toolsGrid.innerHTML : '';
 var modal = document.getElementById('toolModal');
 var modalTitle = document.getElementById('modalTitle');
 var modalBody = document.getElementById('modalBody');
@@ -31,29 +32,18 @@ var tools = [
 
 function renderTools(list) {
     if (!list) list = tools;
+    if (!toolsGrid) return;
     var html = '';
+    var dedicatedPageIds = ['qr', 'image', 'age', 'emi', 'password', 'word'];
     for (var i = 0; i < list.length; i++) {
-        // Check if the tool has a dedicated page
-if (list[i].id === 'qr') {
-    html += '<div class="tool-card" onclick="window.location.href=\'qr-code-generator.html\'">';
-} else if (list[i].id === 'password') {
-    html += '<div class="tool-card" onclick="window.location.href=\'password-generator.html\'">';
-    } else if (list[i].id === 'age') {
-    html += '<div class="tool-card" onclick="window.location.href=\'age-calculator.html\'">';
-    } else if (list[i].id === 'emi') {
-    html += '<div class="tool-card" onclick="window.location.href=\'emi-calculator.html\'">';
-    } else if (list[i].id === 'image') {
-    html += '<div class="tool-card" onclick="window.location.href=\'image-compressor.html\'">';
-    } else if (list[i].id === 'word') {
-    html += '<div class="tool-card" onclick="window.location.href=\'word-counter.html\'">';
-} else {
-    html += '<div class="tool-card" onclick="openTool(\'' + list[i].id + '\')">';
-}
-        html += '<span class="tool-icon">' + list[i].icon + '</span>';
+        // Dedicated tool pages are already real, crawlable anchors in index.html.
+        if (dedicatedPageIds.indexOf(list[i].id) !== -1) continue;
+        html += '<button type="button" class="tool-card" onclick="openTool(\'' + list[i].id + '\')">';
+        html += '<span class="tool-icon" aria-hidden="true">' + list[i].icon + '</span>';
         html += '<span class="tool-name">' + list[i].name + '</span>';
-        html += '</div>';
+        html += '</button>';
     }
-    toolsGrid.innerHTML = html;
+    toolsGrid.innerHTML = staticToolCards + html;
 }
 
 var homeSearchInput = document.getElementById('searchInput');
@@ -730,7 +720,7 @@ function forceCloseModal() {
         
         <!-- Drawing Area -->
         <div style="position: relative; width: 100%; height: 400px; background: #ffffff; border-radius: 10px; overflow: hidden; border: 2px solid #00d4ff;">
-            <img id="bgImage" src="" style="display: none; position: absolute; width: 100%; height: 100%; object-fit: contain; pointer-events: none; z-index: 1;">
+            <img id="bgImage" src="" width="800" height="400" loading="lazy" decoding="async" alt="Selected drawing board background template" style="display: none; position: absolute; width: 100%; height: 100%; object-fit: contain; pointer-events: none; z-index: 1;">
             <canvas id="drawCanvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; z-index: 2;"></canvas>
         </div>
         

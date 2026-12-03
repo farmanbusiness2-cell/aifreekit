@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO Title -->
-    <title>Free Word Counter | Count Words and Characters Online</title>
+    <title>Word Counter: Count Words and Characters | AIFreeKit</title>
     <!-- SEO Meta Description -->
     <meta name="description" content="Count words, characters and sentences as you type or paste text. This free online counter works in your browser and is useful for essays, posts and drafts.">
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="canonical" href="https://aifreekit.vercel.app/word-counter.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AIFreeKit">
-    <meta property="og:title" content="Free Word Counter | Count Words and Characters Online">
+    <meta property="og:title" content="Word Counter: Count Words and Characters | AIFreeKit">
     <meta property="og:description" content="Count words, characters and sentences as you type or paste text. This free online counter works in your browser and is useful for essays, posts and drafts.">
     <meta property="og:url" content="https://aifreekit.vercel.app/word-counter.html">
     <meta property="og:image" content="https://aifreekit.vercel.app/logo.png">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Free Word Counter | Count Words and Characters Online">
+    <meta name="twitter:title" content="Word Counter: Count Words and Characters | AIFreeKit">
     <meta name="twitter:description" content="Count words, characters and sentences as you type or paste text. This free online counter works in your browser and is useful for essays, posts and drafts.">
     <meta name="twitter:image" content="https://aifreekit.vercel.app/logo.png">
     <!-- TODO: Replace the placeholder with your Google Search Console verification token. -->
@@ -47,10 +47,13 @@
         .article-box ul, .article-box ol { color: #ccc; margin-left: 20px; margin-bottom: 15px; line-height: 1.8; }
     </style>
     <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aifreekit.vercel.app/"},{"@type":"ListItem","position":2,"name":"Word Counter","item":"https://aifreekit.vercel.app/word-counter.html"}]}
-    </script>
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aifreekit.vercel.app/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://aifreekit.vercel.app/#toolsContainer"},{"@type":"ListItem","position":3,"name":"Word Counter","item":"https://aifreekit.vercel.app/word-counter.html"}]}
+</script>
     <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Word Counter","url":"https://aifreekit.vercel.app/word-counter.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","description":"Count words, characters and sentences as you type or paste text. This free online counter works in your browser and is useful for essays, posts and drafts.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    </script>
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this tool free?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is 100% free to use."}},{"@type":"Question","name":"Does it save my text?","acceptedAnswer":{"@type":"Answer","text":"No. The counting happens directly in your browser. We never see or store your text."}},{"@type":"Question","name":"Does it count spaces as characters?","acceptedAnswer":{"@type":"Answer","text":"Yes, standard character counts usually include spaces."}}]}
     </script>
 </head>
 <body>
@@ -65,13 +68,13 @@
             ← Back to Home
         </button>
     </header>
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Word Counter</span></nav>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="index.html#toolsContainer">Tools</a><span aria-hidden="true">›</span><span aria-current="page">Word Counter</span></nav>
 
     <div class="page-container">
         
         <!-- TOOL SECTION -->
         <div class="tool-box">
-            <h1 style="color: #00d4ff; margin-bottom: 20px; text-align: center;">Word Counter</h1>
+            <h1 style="color: #00d4ff; margin-bottom: 20px; text-align: center;">Free Online Word Counter</h1>
             <p style="color: #aaa; margin-bottom: 20px; font-size: 0.95rem; text-align: center;">Paste your text below to count words and characters.</p>
             
             <textarea id="wordInput" rows="8" placeholder="Type or paste your text here..." oninput="updateWordCount()"></textarea>
