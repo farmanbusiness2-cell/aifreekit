@@ -4,6 +4,7 @@
 // ==========================================
 
 var toolsGrid = document.getElementById('toolsGrid');
+var staticToolCards = toolsGrid ? toolsGrid.innerHTML : '';
 var modal = document.getElementById('toolModal');
 var modalTitle = document.getElementById('modalTitle');
 var modalBody = document.getElementById('modalBody');
@@ -31,32 +32,22 @@ var tools = [
 
 function renderTools(list) {
     if (!list) list = tools;
+    if (!toolsGrid) return;
     var html = '';
+    var dedicatedPageIds = ['qr', 'image', 'age', 'emi', 'password', 'word'];
     for (var i = 0; i < list.length; i++) {
-        // Check if the tool has a dedicated page
-if (list[i].id === 'qr') {
-    html += '<div class="tool-card" onclick="window.location.href=\'qr-code-generator.html\'">';
-} else if (list[i].id === 'password') {
-    html += '<div class="tool-card" onclick="window.location.href=\'password-generator.html\'">';
-    } else if (list[i].id === 'age') {
-    html += '<div class="tool-card" onclick="window.location.href=\'age-calculator.html\'">';
-    } else if (list[i].id === 'emi') {
-    html += '<div class="tool-card" onclick="window.location.href=\'emi-calculator.html\'">';
-    } else if (list[i].id === 'image') {
-    html += '<div class="tool-card" onclick="window.location.href=\'image-compressor.html\'">';
-    } else if (list[i].id === 'word') {
-    html += '<div class="tool-card" onclick="window.location.href=\'word-counter.html\'">';
-} else {
-    html += '<div class="tool-card" onclick="openTool(\'' + list[i].id + '\')">';
-}
-        html += '<span class="tool-icon">' + list[i].icon + '</span>';
+        // Dedicated tool pages are already real, crawlable anchors in index.html.
+        if (dedicatedPageIds.indexOf(list[i].id) !== -1) continue;
+        html += '<button type="button" class="tool-card" onclick="openTool(\'' + list[i].id + '\')">';
+        html += '<span class="tool-icon" aria-hidden="true">' + list[i].icon + '</span>';
         html += '<span class="tool-name">' + list[i].name + '</span>';
-        html += '</div>';
+        html += '</button>';
     }
-    toolsGrid.innerHTML = html;
+    toolsGrid.innerHTML = staticToolCards + html;
 }
 
-document.getElementById('searchInput').addEventListener('input', function(e) {
+var homeSearchInput = document.getElementById('searchInput');
+if (homeSearchInput) homeSearchInput.addEventListener('input', function(e) {
     var query = e.target.value.toLowerCase();
     var filtered = [];
     for (var i = 0; i < tools.length; i++) {
@@ -142,7 +133,7 @@ function generateQR() {
         return;
     }
     var url = 'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=' + encodeURIComponent(text);
-    result.innerHTML = '<img src="' + url + '" style="border-radius:10px;background:white;padding:10px;max-width:100%;"><p style="color:#00d4ff;margin-top:10px;font-size:0.85rem;">✅ Long press on image to download</p>';
+    result.innerHTML = '<img src="' + url + '" width="250" height="250" loading="lazy" decoding="async" alt="Generated QR code" style="border-radius:10px;background:white;padding:10px;max-width:100%;"><p style="color:#00d4ff;margin-top:10px;font-size:0.85rem;">✅ Long press on image to download</p>';
 }
 
 // ==========================================
@@ -662,200 +653,319 @@ function forceCloseModal() {
 // ==========================================
 // TOOL 17: DRAWING BOARD (Canvas)
 // ==========================================
- function loadDrawing() {
+var drawingTemplates = ["images/00823857d6acfed4ee3d27c94009faec.jpg", "images/07b655258fe4db768c562d4383c742f9.jpg", "images/0eea8414e14aacb3c677f3068bbc6cef.jpg", "images/165d52c59c89d437628f11b8759af694.jpg", "images/171db2816c3b628ef4aee1a8e66a9531.jpg", "images/182760034e16e418de9a69d75f06268a.jpg", "images/1faaffc64e56dc1da7809e681932bc89.jpg", "images/218e3cd2ed8c9f90fb247fa332e96088.jpg", "images/236dc5f259d4f20f5806c07f623de870.jpg", "images/264a8b550470ca2ae39c4dccf00d40d3.jpg", "images/2c2d3674edc1df665f89c27a9bb4beef.jpg", "images/2e71b40a6b13dc8d1e43c3c6cbd3f180.jpg", "images/3333b9c45b1556f0051d5dd69a548af7.jpg", "images/3a99b5ac051fea273365a89abd23fd2e.jpg", "images/57eafb637b2af8d9f8cdf8fe3a7d3f34.jpg", "images/5b1e073bf8ae3fdb267cbd63e9ae1cf2.jpg", "images/6d73e026658ed0991ceb0ffee8efbebf.jpg", "images/70293ea8a8f1da9c126d7ad98709eca1.jpg", "images/742e613c4118382bfe240465b2fa47b1.jpg", "images/76f692f15961e8f29dce17454f62a4a7.jpg", "images/775265ac9d40c613490330e8fbcd01e9.jpg", "images/78e3873cc6d05ff48d2fa138772098e5.jpg", "images/80a9cfedcec978f4821aa9c234f3438b.jpg", "images/85a411f38e894d3913202a3734dcca44.jpg", "images/916484639d0d79d8e1d11e8aa8ca785f.jpg", "images/9702540d7ee880ed96923997a61ca982.jpg", "images/Batman.png", "images/a020d2ab6a5d0083cf59195ec14c6518.jpg", "images/a140c624f49739143396fd1942e98a50.jpg", "images/a1dc7a3b7e152f6a17e7a6d9258950a8.jpg", "images/a23aeb993a271c1a04a302c09380e7e2.jpg", "images/a50a4a55aaf5df0885720d2ba6f4d39e.jpg", "images/ace4e15195214b6a5f3ebda10e158a84.jpg", "images/af2184b4305697d5b8df6329d9c1acd2.jpg", "images/b182c19b5ed06af558755b200c7c509b.jpg", "images/b25d93faff63f207460772740d4a9915.jpg", "images/bd1e5f1760e00231c0ed8cb52c8bdd8d.jpg", "images/c11e9c12b8c56adbfe11d6cd2ba17c40.jpg", "images/c4687f53dd3e28b14cc093a75e85920f.jpg", "images/c62df7258e4ea7184b5b6b7bb878a345.jpg", "images/c903a7e8f6c106b44a6af8152acff3b5.jpg", "images/d230bd65b5108fd2f88a4351144d7b54.jpg", "images/d286d1aac3617b5fb31e3b47c2490e9c.jpg", "images/d517328b9674e082d4d766754163b77e.jpg", "images/d6e7ca6a2a071906f1075114ed8d6965.jpg", "images/ec6f1a8b6cba6cdb69bfcb207c0a5435.jpg", "images/f3dabd8cc3c342dcf3b99d2e9cbb2ea1.jpg", "images/f6dc43ec0dd1e5b7ba7d9325fc93ec9a.jpg", "images/f8bf7e1a8be4d8390b7f22963dd01318.jpg", "images/fffc01ef395fd5f358070312e6050f4f.jpg"];
+var isEraser = false;
+var activeSticker = null;
+
+function loadDrawing() {
+    isEraser = false;
+    activeSticker = null;
     modalBody.innerHTML = `
-        <div style="text-align: center; margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px;">
-            <!-- Background Selector -->
-            <div>
-                <label style="color: #aaa; font-size: 0.85rem;">Select Background:</label>
-                <select id="bgSelector" onchange="changeBackground(this.value)" style="width: 100%; padding: 8px; border-radius: 5px; background: #0f0f1a; color: #00d4ff; border: 1px solid #2a2a4a;">
-                    <option value="none">Blank Canvas</option>
-                      <option value="images/916484639d0d79d8e1d11e8aa8ca785f.jpg">Image 1</option>
-          <option value="images/236dc5f259d4f20f5806c07f623de870.jpg">Image 2</option>
-          <option value="images/00823857d6acfed4ee3d27c94009faec.jpg">Image 3</option>
-          <option value="images/d517328b9674e082d4d766754163b77e.jpg">Image 4</option>
-<option value="images/80a9cfedec9784821aa9c234f3438fb.jpg">Image 5</option>
-<option value="images/218e3cd2ed8c9f90bf247fa332e96088.jpg">Image 6</option>
-<option value="images/5b1e073bf8ae3fdb267cbd63e9ae1cf2.jpg">Image 7</option>
-<option value="images/76f692f15961e8f29dce17454f62a4a7.jpg">Image 8</option>
-<option value="images/264a8b550470ca2ae39c4dccf00d40d3.jpg">Image 9</option>
-<option value="images/6d73e026658ed0991ceb0ffee8efbefb.jpg">Image 10</option>
-<option value="images/c62df7258e4ea7184b5b6b7bb878a345.jpg">Image 11</option>
-<option value="images/182760034e16e418de9a69d75f06268a.jpg">Image 12</option>
-<option value="images/af2184b4305697d5b8df6329d9c1acd2.jpg">Image 13</option>
-<option value="images/c903a7e8f6c106b44a6af8152acff3b5.jpg">Image 14</option>
-<option value="images/d230bd65b5108fd2f88a4351144d7b54.jpg">Image 15</option>
-<option value="images/d6e7ca6a2a071906f1075114ed8d6965.jpg">Image 16</option>
-<option value="images/57eafb637b2af8d9f8cdf8fe3a7d3f34.jpg">Image 17</option>
-<option value="images/a50a4a55aaf5df0885720d2ba6f4d39e.jpg">Image 18</option>
-<option value="images/1faaffc64e56dc1da7809e681932bc89.jpg">Image 19</option>
-<option value="images/a140c624f49739143396fd1942e98a50.jpg">Image 20</option>
-<option value="images/b25d93faff63f207460772740d4a9915.jpg">Image 21</option>
-<option value="images/fffc01ef395fdf5358070312e6050f4f.jpg">Image 22</option>
-<option value="images/85a411f38e894d3913202a3734dcca44.jpg">Image 23</option>
-<option value="images/a23aeb993a271c1a04a302c09380e7e2.jpg">Image 24</option>
-<option value="images/bd1e5f1760e00231c0ed8cb52c8bdd8d.jpg">Image 25</option>
-<option value="images/171db2816c3b628ef4aee1a8e66a9531.jpg">Image 26</option>
-<option value="images/ace4e15195214b6a5f3ebda10e158a84.jpg">Image 27</option>
-<option value="images/fodc43ec0dd1e5b7ba7d9325fc93ec9a.jpg">Image 28</option>
-<option value="images/c11e9c12b8c56abdbfe11d6cd22ba17c40.jpg">Image 29</option>
-<option value="images/3a99b5ac051fea273365a89abd23fd2e.jpg">Image 30</option>
-<option value="images/f3dabd8cc3c342dcf3b99d2e9cbb2ea1.jpg">Image 31</option>
-<option value="images/a1dc7a3b7e152f6a17e7a6d9258950a8.jpg">Image 32</option>
-<option value="images/2c2d3674edc1df665f89c27a9bb4beef.jpg">Image 33</option>
-<option value="images/742e613c4118382bfe240465b2fa47b1.jpg">Image 34</option>
-<option value="images/f8bf7e1a8be4d8390b7f22963dd01318.jpg">Image 35</option>
-<option value="images/8eb6a244d15d1c0fd8c2d1d498f0df6e.jpg">Image 36</option>
-                    <!-- Yahan hum aur images add karenge -->
-                </select>
+        <section class="drawing-workbench" aria-label="Drawing board controls">
+            <div class="drawing-tool-row">
+                <label class="drawing-control-label" for="drawingColor">Brush color</label>
+                <input type="color" id="drawingColor" value="#00d4ff" aria-label="Choose brush color">
+                <div class="drawing-swatches" aria-label="Quick colors">
+                    <button type="button" class="drawing-swatch" style="--swatch:#111827" aria-label="Use black" onclick="setDrawingColor('#111827')"></button>
+                    <button type="button" class="drawing-swatch" style="--swatch:#ffffff" aria-label="Use white" onclick="setDrawingColor('#ffffff')"></button>
+                    <button type="button" class="drawing-swatch" style="--swatch:#ff4d6d" aria-label="Use pink" onclick="setDrawingColor('#ff4d6d')"></button>
+                    <button type="button" class="drawing-swatch" style="--swatch:#ffd166" aria-label="Use yellow" onclick="setDrawingColor('#ffd166')"></button>
+                    <button type="button" class="drawing-swatch" style="--swatch:#06d6a0" aria-label="Use green" onclick="setDrawingColor('#06d6a0')"></button>
+                    <button type="button" class="drawing-swatch" style="--swatch:#7b61ff" aria-label="Use purple" onclick="setDrawingColor('#7b61ff')"></button>
+                </div>
             </div>
-            
-            <!-- Tools -->
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px;">
-                <div>
-                    <input type="color" id="drawingColor" value="#00d4ff" style="width: 35px; height: 35px; border: none; cursor: pointer; vertical-align: middle; padding: 0;">
-                    <select id="brushSize" style="width: 70px; padding: 5px; display: inline-block; margin: 0 5px; vertical-align: middle; background: #0f0f1a; color: #fff; border: 1px solid #2a2a4a; border-radius: 5px;">
-                        <option value="2">Thin</option>
-                        <option value="5" selected>Normal</option>
-                        <option value="10">Thick</option>
+            <div class="drawing-tool-row drawing-settings">
+                <label class="drawing-setting" for="brushStyle">Brush
+                    <select id="brushStyle">
+                        <option value="pen">Smooth pen</option>
+                        <option value="marker">Soft marker</option>
+                        <option value="glow">Neon glow</option>
+                        <option value="dashed">Dashed line</option>
+                        <option value="spray">Spray paint</option>
                     </select>
-                </div>
-                <div>
-                    <button onclick="toggleEraser()" id="eraserBtn" style="width: auto; padding: 5px 10px; margin: 0; background: #2a2a4a; color: #fff; border: 1px solid #00d4ff; font-size: 0.8rem;">🧽 Eraser</button>
-                    <button onclick="clearCanvas()" style="width: auto; padding: 5px 10px; margin: 0; background: #ff4757; color: #fff; font-size: 0.8rem;">🗑️ Clear</button>
-                </div>
+                </label>
+                <label class="drawing-setting drawing-size-setting" for="brushSize">Size <span id="brushSizeValue">8</span>
+                    <input type="range" id="brushSize" min="2" max="36" value="8" oninput="document.getElementById('brushSizeValue').textContent=this.value">
+                </label>
+                <button type="button" id="eraserBtn" class="drawing-action" aria-pressed="false" onclick="toggleEraser()">🧽 Eraser</button>
+                <button type="button" class="drawing-action drawing-clear" onclick="clearCanvas()">↺ Clear drawing</button>
             </div>
+            <div class="drawing-templates">
+                <div class="drawing-section-heading">
+                    <strong>Choose a background</strong>
+                    <span id="templateCount"></span>
+                </div>
+                <div class="template-gallery" id="templateGrid" role="group" aria-label="Background image choices"></div>
+            </div>
+            <div class="drawing-stickers">
+                <strong id="stickerHeading">Stickers</strong>
+                <div class="sticker-tray" id="stickerTray" role="group" aria-labelledby="stickerHeading"></div>
+                <p class="drawing-help" id="drawingStatus" aria-live="polite">Draw with your mouse or finger. Choose a sticker, then tap the canvas to place it.</p>
+            </div>
+        </section>
+        <div class="drawing-stage" aria-label="Drawing canvas area">
+            <img id="bgImage" src="" width="800" height="400" loading="lazy" decoding="async" alt="Selected drawing board background template" style="display: none;">
+            <canvas id="drawCanvas" aria-label="Drawing canvas. Use a mouse or touchscreen to draw."></canvas>
         </div>
-        
-        <!-- Drawing Area -->
-        <div style="position: relative; width: 100%; height: 400px; background: #ffffff; border-radius: 10px; overflow: hidden; border: 2px solid #00d4ff;">
-            <img id="bgImage" src="" style="display: none; position: absolute; width: 100%; height: 100%; object-fit: contain; pointer-events: none; z-index: 1;">
-            <canvas id="drawCanvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; z-index: 2;"></canvas>
+        <div class="drawing-download-row">
+            <button type="button" onclick="downloadDrawing()" class="drawing-download">⬇️ Download drawing</button>
         </div>
-        
-        <button onclick="downloadDrawing()" style="margin-top: 15px; background: #00ff88; color: #000; font-weight: bold;">⬇️ Download Drawing</button>
     `;
-    
-    setTimeout(initDrawingCanvas, 100);
- }
+    renderDrawingTemplates();
+    renderDrawingStickers();
+    setTimeout(initDrawingCanvas, 60);
+}
+
+function renderDrawingTemplates() {
+    var grid = document.getElementById('templateGrid');
+    var count = document.getElementById('templateCount');
+    if (!grid) return;
+    if (count) count.textContent = drawingTemplates.length + ' picture choices';
+
+    var blank = document.createElement('button');
+    blank.type = 'button';
+    blank.className = 'template-option template-blank is-selected';
+    blank.setAttribute('aria-label', 'Use a blank white canvas');
+    blank.setAttribute('aria-pressed', 'true');
+    blank.innerHTML = '<span aria-hidden="true">＋</span><span>Blank</span>';
+    blank.addEventListener('click', function () { changeBackground('none'); });
+    grid.appendChild(blank);
+
+    drawingTemplates.forEach(function (src, index) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'template-option';
+        button.setAttribute('aria-label', 'Use background picture ' + (index + 1));
+        button.setAttribute('aria-pressed', 'false');
+        var image = document.createElement('img');
+        image.src = src;
+        image.alt = '';
+        image.width = 88;
+        image.height = 56;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.addEventListener('error', function () {
+            button.disabled = true;
+            button.title = 'This picture could not be loaded';
+            button.classList.add('template-unavailable');
+        });
+        var label = document.createElement('span');
+        label.textContent = 'Picture ' + (index + 1);
+        button.appendChild(image);
+        button.appendChild(label);
+        button.addEventListener('click', function () { changeBackground(src); });
+        grid.appendChild(button);
+    });
+}
+
+function renderDrawingStickers() {
+    var tray = document.getElementById('stickerTray');
+    if (!tray) return;
+    var stickers = [
+        ['⭐', 'Star'], ['❤️', 'Heart'], ['🌈', 'Rainbow'], ['🌸', 'Blossom'], ['🦋', 'Butterfly'],
+        ['☀️', 'Sun'], ['🌙', 'Moon'], ['☁️', 'Cloud'], ['🌳', 'Tree'], ['🐱', 'Cat'],
+        ['🐶', 'Dog'], ['🐰', 'Rabbit'], ['🎈', 'Balloon'], ['🎨', 'Art palette'], ['🎀', 'Bow'],
+        ['🍓', 'Strawberry'], ['🍀', 'Clover'], ['⚡', 'Lightning'], ['👑', 'Crown'], ['💖', 'Sparkling heart'],
+        ['🌼', 'Daisy'], ['🐻', 'Bear'], ['🧁', 'Cupcake'], ['🚀', 'Rocket'], ['🎵', 'Music note']
+    ];
+    stickers.forEach(function (item) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'sticker-button';
+        button.textContent = item[0];
+        button.title = item[1];
+        button.setAttribute('aria-label', 'Choose ' + item[1] + ' sticker');
+        button.setAttribute('aria-pressed', 'false');
+        button.addEventListener('click', function () { selectDrawingSticker(item[0], button); });
+        tray.appendChild(button);
+    });
+}
+
+function selectDrawingSticker(sticker, button) {
+    var wasSelected = activeSticker === sticker;
+    activeSticker = wasSelected ? null : sticker;
+    document.querySelectorAll('.sticker-button').forEach(function (item) {
+        var selected = item === button && !wasSelected;
+        item.classList.toggle('is-selected', selected);
+        item.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+    var status = document.getElementById('drawingStatus');
+    if (status) status.textContent = activeSticker ? 'Sticker selected — tap or click anywhere on the canvas to place it.' : 'Draw with your mouse or finger. Choose a sticker, then tap the canvas to place it.';
+}
+
 function changeBackground(imageName) {
     var bgImg = document.getElementById('bgImage');
+    var status = document.getElementById('drawingStatus');
+    var buttons = document.querySelectorAll('.template-option');
+    buttons.forEach(function (button) {
+        var selected = imageName === 'none' ? button.classList.contains('template-blank') : button.getAttribute('aria-label') === 'Use background picture ' + (drawingTemplates.indexOf(imageName) + 1);
+        button.classList.toggle('is-selected', selected);
+        button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
     if (imageName === 'none') {
+        bgImg.removeAttribute('src');
         bgImg.style.display = 'none';
-        bgImg.src = '';
-    } else {
-        bgImg.src = imageName; // Image ka naam
-        bgImg.style.display = 'block';
+        if (status && !activeSticker) status.textContent = 'Blank canvas selected. Draw with your mouse or finger, or add a sticker.';
+        return;
     }
+    bgImg.onload = function () { bgImg.style.display = 'block'; };
+    bgImg.onerror = function () {
+        bgImg.style.display = 'none';
+        if (status) status.textContent = 'That background could not be loaded. Please choose another picture.';
+    };
+    bgImg.src = imageName;
+    if (status && !activeSticker) status.textContent = 'Background selected. Start drawing or add stickers.';
 }
-var isEraser = false;
+
+function setDrawingColor(color) {
+    var colorInput = document.getElementById('drawingColor');
+    if (colorInput) colorInput.value = color;
+}
 
 function initDrawingCanvas() {
     var canvas = document.getElementById('drawCanvas');
     if (!canvas) return;
-    
+    var rect = canvas.getBoundingClientRect();
+    var pixelRatio = Math.max(1, window.devicePixelRatio || 1);
+    canvas.width = Math.round(rect.width * pixelRatio);
+    canvas.height = Math.round(rect.height * pixelRatio);
     var ctx = canvas.getContext('2d');
-    var isDrawing = false;
-    
-    // Canvas size set karo
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
-    
+    ctx.scale(pixelRatio, pixelRatio);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    // Mouse Events
-    canvas.addEventListener('mousedown', function(e) {
-        isDrawing = true;
-        draw(e, canvas, ctx);
-    });
-    canvas.addEventListener('mousemove', function(e) {
-        draw(e, canvas, ctx);
-    });
-    canvas.addEventListener('mouseup', function() { isDrawing = false; ctx.beginPath(); });
-    canvas.addEventListener('mouseout', function() { isDrawing = false; ctx.beginPath(); });
-
-    // Touch Events (Mobile)
-    canvas.addEventListener('touchstart', function(e) {
-        e.preventDefault();
-        var touch = e.touches[0];
-        var mouseEvent = new MouseEvent('mousedown', { clientX: touch.clientX, clientY: touch.clientY });
-        canvas.dispatchEvent(mouseEvent);
-    }, {passive: false});
-    
-    canvas.addEventListener('touchmove', function(e) {
-        e.preventDefault();
-        var touch = e.touches[0];
-        var mouseEvent = new MouseEvent('mousemove', { clientX: touch.clientX, clientY: touch.clientY });
-        canvas.dispatchEvent(mouseEvent);
-    }, {passive: false});
-    
-    canvas.addEventListener('touchend', function(e) {
-        e.preventDefault();
-        var mouseEvent = new MouseEvent('mouseup', {});
-        canvas.dispatchEvent(mouseEvent);
-    });
-
-    // Drawing function
-    var drawingActive = false;
-    canvas.addEventListener('mousedown', function() { drawingActive = true; });
-    canvas.addEventListener('mouseup', function() { drawingActive = false; });
-    canvas.addEventListener('mousemove', function(e) {
-        if (!drawingActive) return;
-        draw(e, canvas, ctx);
-    });
-
-    function draw(e, canvas, ctx) {
-        if (!isDrawing && !drawingActive) return;
-        
-        var rect = canvas.getBoundingClientRect();
-        var x = e.clientX - rect.left;
-        var y = e.clientY - rect.top;
-        
-        ctx.lineWidth = document.getElementById('brushSize').value;
-        
-        if (isEraser) {
-            ctx.strokeStyle = '#ffffff'; // White color to erase
-        } else {
-            ctx.strokeStyle = document.getElementById('drawingColor').value;
+    var drawing = false;
+    var lastPoint = null;
+    canvas.addEventListener('pointerdown', function (event) {
+        event.preventDefault();
+        var point = getCanvasPoint(event, canvas);
+        if (activeSticker) {
+            stampDrawingSticker(ctx, activeSticker, point.x, point.y);
+            activeSticker = null;
+            document.querySelectorAll('.sticker-button').forEach(function (button) {
+                button.classList.remove('is-selected');
+                button.setAttribute('aria-pressed', 'false');
+            });
+            var status = document.getElementById('drawingStatus');
+            if (status) status.textContent = 'Sticker added. Keep drawing or choose another sticker.';
+            return;
         }
-        
-        ctx.lineTo(x, y);
-        ctx.stroke();
+        drawing = true;
+        lastPoint = point;
+        if (canvas.setPointerCapture) canvas.setPointerCapture(event.pointerId);
+        drawBrushMark(ctx, point, point);
+    });
+    canvas.addEventListener('pointermove', function (event) {
+        if (!drawing) return;
+        event.preventDefault();
+        var point = getCanvasPoint(event, canvas);
+        drawBrushMark(ctx, lastPoint, point);
+        lastPoint = point;
+    });
+    function stopDrawing() { drawing = false; lastPoint = null; }
+    canvas.addEventListener('pointerup', stopDrawing);
+    canvas.addEventListener('pointercancel', stopDrawing);
+    canvas.addEventListener('lostpointercapture', stopDrawing);
+}
+
+function getCanvasPoint(event, canvas) {
+    var rect = canvas.getBoundingClientRect();
+    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+}
+
+function drawBrushMark(ctx, from, to) {
+    var color = document.getElementById('drawingColor').value;
+    var size = Number(document.getElementById('brushSize').value) || 8;
+    var style = isEraser ? 'pen' : document.getElementById('brushStyle').value;
+    ctx.save();
+    ctx.globalCompositeOperation = isEraser ? 'destination-out' : 'source-over';
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = isEraser ? size * 2 : size;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (style === 'marker') { ctx.globalAlpha = 0.32; ctx.lineWidth = size * 2; ctx.lineCap = 'square'; }
+    if (style === 'glow') { ctx.shadowColor = color; ctx.shadowBlur = size * 1.8; }
+    if (style === 'dashed') ctx.setLineDash([size * 2.2, size * 1.4]);
+    if (style === 'spray') {
+        var radius = size * 1.8;
+        for (var i = 0; i < 24; i++) {
+            var angle = Math.random() * Math.PI * 2;
+            var distance = Math.random() * radius;
+            ctx.beginPath();
+            ctx.arc(to.x + Math.cos(angle) * distance, to.y + Math.sin(angle) * distance, Math.max(1, size / 8), 0, Math.PI * 2);
+            ctx.fill();
+        }
+    } else {
         ctx.beginPath();
-        ctx.moveTo(x, y);
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
     }
+    ctx.restore();
+}
+
+function stampDrawingSticker(ctx, sticker, x, y) {
+    var size = Number(document.getElementById('brushSize').value) || 8;
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = Math.max(32, size * 4.5) + 'px "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+    ctx.fillText(sticker, x, y);
+    ctx.restore();
 }
 
 function toggleEraser() {
     isEraser = !isEraser;
-    var btn = document.getElementById('eraserBtn');
-    if (isEraser) {
-        btn.style.background = '#00d4ff';
-        btn.style.color = '#000';
-        btn.textContent = '🖌️ Pen';
-    } else {
-        btn.style.background = '#2a2a4a';
-        btn.style.color = '#fff';
-        btn.textContent = '🧽 Eraser';
+    var button = document.getElementById('eraserBtn');
+    if (button) {
+        button.classList.toggle('is-active', isEraser);
+        button.setAttribute('aria-pressed', isEraser ? 'true' : 'false');
+        button.textContent = isEraser ? '✏️ Pen' : '🧽 Eraser';
     }
+    var status = document.getElementById('drawingStatus');
+    if (status) status.textContent = isEraser ? 'Eraser selected — drag over your drawing to erase.' : 'Pen selected — choose a brush and color to draw.';
 }
 
 function clearCanvas() {
     var canvas = document.getElementById('drawCanvas');
-    if (canvas) {
-        var ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
+    activeSticker = null;
+    document.querySelectorAll('.sticker-button').forEach(function (button) {
+        button.classList.remove('is-selected');
+        button.setAttribute('aria-pressed', 'false');
+    });
+    var status = document.getElementById('drawingStatus');
+    if (status) status.textContent = 'Drawing cleared. Your selected background stays in place.';
 }
 
 function downloadDrawing() {
-    var canvas = document.getElementById('drawCanvas');
-    if (canvas) {
-        var link = document.createElement('a');
-        link.download = 'AIFreeKit-Drawing.png';
-        link.href = canvas.toDataURL();
-        link.click();
+    var artCanvas = document.getElementById('drawCanvas');
+    if (!artCanvas) return;
+    var exportCanvas = document.createElement('canvas');
+    exportCanvas.width = artCanvas.width;
+    exportCanvas.height = artCanvas.height;
+    var ctx = exportCanvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+    var bg = document.getElementById('bgImage');
+    if (bg && bg.complete && bg.naturalWidth > 0) {
+        var scale = Math.min(exportCanvas.width / bg.naturalWidth, exportCanvas.height / bg.naturalHeight);
+        var width = bg.naturalWidth * scale;
+        var height = bg.naturalHeight * scale;
+        ctx.drawImage(bg, (exportCanvas.width - width) / 2, (exportCanvas.height - height) / 2, width, height);
     }
+    ctx.drawImage(artCanvas, 0, 0);
+    var link = document.createElement('a');
+    link.download = 'AIFreeKit-Drawing.png';
+    link.href = exportCanvas.toDataURL('image/png');
+    link.click();
 }
+
 console.log('AIFreeKit ready!');
