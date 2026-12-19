@@ -6,22 +6,20 @@
     <!-- SEO Title -->
     <title>EMI Calculator: Estimate Loan Payments | AIFreeKit</title>
     <!-- SEO Meta Description -->
-    <meta name="description" content="Estimate monthly loan installments from the principal, interest rate and repayment term. See total payment and interest with this free browser calculator.">
+    <meta name="description" content="Estimate a monthly loan payment from principal, annual rate and term. Includes zero-interest loans; choose a display currency without exchange conversion.">
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="canonical" href="https://aifreekit.vercel.app/emi-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AIFreeKit">
     <meta property="og:title" content="EMI Calculator: Estimate Loan Payments | AIFreeKit">
-    <meta property="og:description" content="Estimate monthly loan installments from the principal, interest rate and repayment term. See total payment and interest with this free browser calculator.">
+    <meta property="og:description" content="Estimate a monthly loan payment from principal, annual rate and term. Includes zero-interest loans; choose a display currency without exchange conversion.">
     <meta property="og:url" content="https://aifreekit.vercel.app/emi-calculator.html">
     <meta property="og:image" content="https://aifreekit.vercel.app/logo.png">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="EMI Calculator: Estimate Loan Payments | AIFreeKit">
-    <meta name="twitter:description" content="Estimate monthly loan installments from the principal, interest rate and repayment term. See total payment and interest with this free browser calculator.">
+    <meta name="twitter:description" content="Estimate a monthly loan payment from principal, annual rate and term. Includes zero-interest loans; choose a display currency without exchange conversion.">
     <meta name="twitter:image" content="https://aifreekit.vercel.app/logo.png">
-    <!-- TODO: Replace the placeholder with your Google Search Console verification token. -->
-    <meta name="google-site-verification" content="REPLACE_WITH_GSC_VERIFICATION_TOKEN">
-    <!-- TODO: Add your GA4 Measurement ID (G-XXXXXXXXXX) before enabling this commented tag site-wide.
+<!-- TODO: Add your GA4 Measurement ID (G-XXXXXXXXXX) before enabling this commented tag site-wide.
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
     -->
@@ -51,7 +49,7 @@
 {"@context":"https://schema.org","@type":"WebApplication","name":"EMI Calculator","url":"https://aifreekit.vercel.app/emi-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","description":"Estimate monthly loan installments from the principal, annual interest rate and repayment term. See total payment and interest with this free browser-based calculator.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
     </script>
     <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this EMI calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is 100% free to use."}},{"@type":"Question","name":"Does a longer tenure mean lower EMI?","acceptedAnswer":{"@type":"Answer","text":"Yes, but you will end up paying more interest overall."}},{"@type":"Question","name":"Is my financial data safe?","acceptedAnswer":{"@type":"Answer","text":"Absolutely. Our calculator runs in your browser, so none of your numbers are saved."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What currencies does the selector support?","acceptedAnswer":{"@type":"Answer","text":"It formats results as PKR, USD, INR, GBP, or EUR. Currency selection changes display formatting only; it does not convert between currencies."}},{"@type":"Question","name":"Does a longer tenure mean lower EMI?","acceptedAnswer":{"@type":"Answer","text":"For a fixed positive rate, a longer term generally lowers each monthly payment but increases total interest. At zero interest, the payment is principal divided by months and no interest accrues."}},{"@type":"Question","name":"Does this include lender fees or changing rates?","acceptedAnswer":{"@type":"Answer","text":"No. It is an estimate based on the principal, annual rate, and term entered. It does not include fees, insurance, taxes, or a variable-rate schedule. Confirm final figures with the lender."}}]}
     </script>
 </head>
 <body>
@@ -94,7 +92,8 @@
             <p>If you are planning to buy a house, a car, or need an education loan, you have definitely heard the term <b>EMI</b>. But what exactly does it mean, and how does it affect your monthly budget?</p>
             
             <h2>What is EMI?</h2>
-            <p>EMI stands for <b>Equated Monthly Installment</b>. It is a fixed payment amount made by a borrower to a lender at a specified date each calendar month. When you take a loan, the bank gives you the full amount, and you pay it back in small parts (EMIs) over a few years.</p>
+            <p>EMI means <b>Equated Monthly Installment</b>: the estimated fixed monthly payment for a loan with a fixed rate and term. This calculator uses the annual rate divided by 12 for its monthly rate. For a zero-interest loan, it divides the principal evenly by the number of months.</p>
+            <p>For a positive monthly rate <i>r</i>, principal <i>P</i>, and term <i>n</i> months, the calculation is EMI = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1). The displayed currency changes number formatting only; it does not convert the loan amount or apply exchange rates.</p>
 
             <h2>Why is Calculating EMI Important?</h2>
             <p>Before taking any loan, it is very important to know your EMI. If your EMI is too high, it can ruin your monthly budget. Calculating EMI in advance helps you decide how much loan you can afford.</p>
@@ -109,9 +108,9 @@
             </ol>
 
             <h2>Frequently Asked Questions (FAQs)</h2>
-            <p><b>Q: Is this EMI calculator free?</b><br>Yes, it is 100% free to use.</p>
-            <p><b>Q: Does a longer tenure mean lower EMI?</b><br>Yes, but you will end up paying more interest overall.</p>
-            <p><b>Q: Is my financial data safe?</b><br>Absolutely. Our calculator runs in your browser, so none of your numbers are saved.</p>
+            <p><b>Q: What currencies does the selector support?</b><br>It formats results as PKR, USD, INR, GBP, or EUR. Currency selection changes display formatting only; it does not convert between currencies.</p>
+            <p><b>Q: Does a longer tenure mean lower EMI?</b><br>For a fixed positive rate, a longer term generally lowers each monthly payment but increases total interest. At zero interest, the payment is principal divided by months and no interest accrues.</p>
+            <p><b>Q: Does this include lender fees or changing rates?</b><br>No. It is an estimate based on the principal, annual rate, and term you enter. It does not include fees, insurance, taxes, or a variable-rate schedule. Confirm final figures with the lender.</p>
         </div>
 
     </div>
