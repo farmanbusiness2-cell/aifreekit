@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/image-compressor",
+      "destination": "/image-compressor.html",
+      "permanent": true
+    }
+  ]
+}
